@@ -5,6 +5,8 @@
 {% block content %}
   <h1>Hudebníci</h1>
 
+  <p><a href="{% url 'hudebnik_novy' %}">Přidat hudebníka</a></p>
+
   {% if hudebnici %}
     <table border="1" cellpadding="6">
       <tr>
@@ -14,7 +16,7 @@
       </tr>
       {% for hudebnik in hudebnici %}
         <tr>
-          <td><td><a href="{% url 'hudebnik_detail' hudebnik.pk %}">{{ hudebnik.jmeno }}</a></td></td>
+          <td><a href="{% url 'hudebnik_detail' hudebnik.pk %}">{{ hudebnik.jmeno }}</a></td>
           <td>{{ hudebnik.zanr }}</td>
           <td>{{ hudebnik.pocet_pisni }}</td>
         </tr>

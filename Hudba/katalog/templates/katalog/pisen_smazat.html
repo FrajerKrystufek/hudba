@@ -1,0 +1,15 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Smazat píseň{% endblock %}
+
+{% block content %}
+  <h1>Smazat píseň</h1>
+  <p>Opravdu smazat píseň „{{ pisen.nazev }}“ od hudebníka {{ hudebnik.jmeno }}?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Ano, smazat</button>
+  </form>
+
+  <p><a href="{% url 'hudebnik_detail' hudebnik.pk %}">Zpět na hudebníka</a></p>
+{% endblock %}

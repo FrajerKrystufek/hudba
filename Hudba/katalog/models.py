@@ -1,6 +1,6 @@
 from django.db import models
 
-# Create your models here.
+
 class Hudebnik(models.Model):
     jmeno = models.CharField(max_length=100)
     zanr = models.CharField(max_length=50)
@@ -12,6 +12,7 @@ class Hudebnik(models.Model):
 
     def __str__(self):
         return self.jmeno
+
 
 class Pisen(models.Model):
     nazev = models.CharField(max_length=150)
@@ -32,34 +33,3 @@ class Pisen(models.Model):
     def delka_mmss(self):
         minuty, sekundy = divmod(self.delka, 60)
         return f"{minuty}:{sekundy:02d}"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
