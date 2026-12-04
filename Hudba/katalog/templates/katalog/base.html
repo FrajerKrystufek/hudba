@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Hudba{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <h2><a href="{% url 'hudebnik_seznam' %}">Hudba – katalog hudebníků</a></h2>
+    <hr>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

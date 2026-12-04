@@ -1,0 +1,21 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}{{ hudebnik.jmeno }}{% endblock %}
+
+{% block content %}
+  <h1>{{ hudebnik.jmeno }}</h1>
+  <p>Žánr: {{ hudebnik.zanr }}</p>
+  <p>Rok založení: {{ hudebnik.rok_zalozeni }}</p>
+  <p>{{ hudebnik.popis }}</p>
+
+  <h2>Písně</h2>
+  <ul>
+    {% for pisen in hudebnik.pisne.all %}
+      <li>{{ pisen.nazev }} – {{ pisen.delka_mmss }} ({{ pisen.rok_vydani }})</li>
+    {% empty %}
+      <li>Zatím žádné písně.</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'hudebnik_seznam' %}">Zpět na seznam</a></p>
+{% endblock %}
